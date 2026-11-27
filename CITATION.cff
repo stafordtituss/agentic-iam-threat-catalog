@@ -12,7 +12,7 @@ authors:
   - family-names: Selvaraj
     given-names: Staford Titus
     orcid: "https://orcid.org/0009-0004-8227-7595"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-11-27
 license: CC-BY-4.0
 repository-code: "https://github.com/stafordtituss/agentic-iam-threat-catalog"
