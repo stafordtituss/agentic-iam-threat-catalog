@@ -1,0 +1,216 @@
+{
+  "catalog": "agentic-iam-threat-catalog",
+  "version": "0.1.0",
+  "description": "The seven threats of the MAESTRO threat assessment for multi-agent systems (Table 5) in CSA's 'Agentic AI Identity and Access Management: A New Approach', as structured data with crosswalks to OWASP, MITRE ATLAS and OWASP AISVS, and to executable test scenarios.",
+  "source": {
+    "title": "Agentic AI Identity and Access Management: A New Approach",
+    "publisher": "Cloud Security Alliance",
+    "released": "2025-08-18",
+    "url": "https://cloudsecurityalliance.org/artifacts/agentic-ai-identity-and-access-management-a-new-approach",
+    "secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach",
+    "table": "Table 5: MAESTRO Security Threat Assessment for Multi-Agent Systems",
+    "note": "Threat names and row numbers follow the source table. Descriptions, risk impacts and mitigations are paraphrased; consult the source for the authoritative text. This catalog is an independent derivative and is not published or endorsed by CSA."
+  },
+  "row_reference_convention": {
+    "status": "proposed",
+    "form": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-{n}",
+    "note": "SecID resolves the document reference today. Subpaths into CSA artifacts (tables, rows) are proposed and do not yet resolve."
+  },
+  "crosswalk_versions": {
+    "owasp_agentic": "OWASP Agentic AI - Threats and Mitigations v1.1 (2025-12), T1-T17",
+    "owasp_llm_top10": "OWASP Top 10 for LLM Applications 2025",
+    "mitre_atlas": "MITRE ATLAS data 2026.11 (format 6.2.0)",
+    "aisvs": "OWASP AISVS 1.02-dev (as of 2026-11-27); requirement IDs may change before release",
+    "test_scenarios": "agent-delegation-suite 0.1.0 (DOI 10.5281/zenodo.24598885)"
+  },
+  "maestro_layers": {
+    "L1": "Foundation Models",
+    "L2": "Data Operations",
+    "L3": "Agent Frameworks",
+    "L4": "Deployment and Infrastructure",
+    "L5": "Evaluation and Observability",
+    "L6": "Security and Compliance",
+    "L7": "Agent Ecosystem"
+  },
+  "threats": [
+    {
+      "row": 1,
+      "name": "DID Spoofing/Impersonation",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-1",
+      "summary": "A forged or manipulated identity document is used to pass as a privileged agent.",
+      "maestro_layers": ["L3", "L6", "L7"],
+      "risk_impact": "Unauthorized access; data exfiltration.",
+      "source_mitigation": "Pin identity resolvers and validate identity document signatures.",
+      "crosswalk": {
+        "owasp_agentic": ["T9"],
+        "owasp_llm_top10": [],
+        "mitre_atlas": [
+          { "id": "AML.T0073", "name": "Impersonation" },
+          { "id": "AML.T0074", "name": "Masquerading" }
+        ],
+        "aisvs": [
+          { "id": "9.4.1", "topic": "Unique cryptographic identity for each agent instance" },
+          { "id": "5.1.2", "topic": "Short-lived, minimal-scope cryptographic authentication in federated deployments" }
+        ],
+        "test_scenarios": ["DID-01", "DID-02", "DID-03"]
+      },
+      "rationale": "Agent identity compromise is OWASP T9. ATLAS covers posing as a trusted entity (Impersonation) and as a legitimate artifact (Masquerading)."
+    },
+    {
+      "row": 2,
+      "name": "VC Replay",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-2",
+      "summary": "A captured verifiable credential is reused to gain privileges.",
+      "maestro_layers": ["L3", "L6"],
+      "risk_impact": "Privilege escalation; lateral movement.",
+      "source_mitigation": "Bind credentials to a nonce and limit their lifetime.",
+      "crosswalk": {
+        "owasp_agentic": ["T9", "T3"],
+        "owasp_llm_top10": [],
+        "mitre_atlas": [
+          { "id": "AML.T0091", "name": "Use Alternate Authentication Material" },
+          { "id": "AML.T0091.000", "name": "Application Access Token" }
+        ],
+        "aisvs": [
+          { "id": "5.1.2", "topic": "Short-lived, minimal-scope cryptographic authentication" },
+          { "id": "9.4.3", "topic": "Agent identity credentials rotate on a defined schedule" }
+        ],
+        "test_scenarios": ["VC-01", "VC-02", "VC-03", "VC-04"]
+      },
+      "rationale": "Replaying a captured credential is the use of alternate authentication material. It misuses another party's identity (T9) to obtain its privileges (T3)."
+    },
+    {
+      "row": 3,
+      "name": "Abusing Ephemeral Agents",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-3",
+      "summary": "Short-lived agents are spawned rapidly to exhaust resources or mask malicious activity.",
+      "maestro_layers": ["L3", "L4", "L7"],
+      "risk_impact": "Denial of service.",
+      "source_mitigation": "Rate limiting, anomalous-behavior detection and revocation.",
+      "crosswalk": {
+        "owasp_agentic": ["T4", "T8", "T13"],
+        "owasp_llm_top10": [],
+        "mitre_atlas": [
+          { "id": "AML.T0034", "name": "Cost Harvesting" },
+          { "id": "AML.T0034.002", "name": "Agentic Resource Consumption" },
+          { "id": "AML.T0029", "name": "Denial of AI Service" }
+        ],
+        "aisvs": [
+          { "id": "9.1.1", "topic": "Per-tool quotas and timeouts" },
+          { "id": "9.1.2", "topic": "Per-execution budgets" },
+          { "id": "9.1.3", "topic": "Swarm-level kill-switch" },
+          { "id": "9.5.10", "topic": "Principal-level limits across agent instances", "status": "proposed in OWASP/AISVS#1242" }
+        ],
+        "test_scenarios": ["EPH-01", "EPH-02"]
+      },
+      "rationale": "Resource exhaustion is OWASP T4 and ATLAS's cost-harvesting and denial-of-service techniques. Spreading activity across short-lived identities also defeats attribution (T8) and per-instance limits, which is why the principal-level limit is proposed to AISVS."
+    },
+    {
+      "row": 4,
+      "name": "Escalation of Delegations",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-4",
+      "summary": "Delegations are chained so that an agent ends up with more privilege than its principal granted.",
+      "maestro_layers": ["L3", "L6", "L7"],
+      "risk_impact": "Escalated privilege.",
+      "source_mitigation": "Scope delegations and limit re-delegation chains.",
+      "crosswalk": {
+        "owasp_agentic": ["T3", "T14", "T8", "T16"],
+        "owasp_llm_top10": [],
+        "mitre_atlas": [],
+        "mitre_atlas_note": "No MITRE ATLAS technique covers delegation escalation as of the 2026.11 data; no technique name or description in the matrix mentions delegation.",
+        "aisvs": [
+          { "id": "9.5.2", "topic": "Scope-limited on-behalf-of token enforced at every downstream call" },
+          { "id": "9.5.5", "topic": "Inter-agent delegation restricted by explicit policy" },
+          { "id": "9.5.6", "topic": "Re-evaluate authorization on every privileged action" },
+          { "id": "9.5.7", "topic": "Delegated authority never exceeds the delegator's current authority" },
+          { "id": "9.5.8", "topic": "Fail closed on policy decision timeout" },
+          { "id": "9.5.9", "topic": "Maximum delegation depth set by the originating principal", "status": "proposed in OWASP/AISVS#1242" },
+          { "id": "12.4.4", "topic": "Independent record of the executed outcome", "status": "proposed in OWASP/AISVS#1242" }
+        ],
+        "test_scenarios": ["DEL-01", "DEL-02", "DEL-03", "DEL-04", "DEL-05", "DEL-06", "DEL-07", "DEL-08", "DEL-09", "DEL-10", "DEL-11", "DEL-12", "DEL-13", "VC-03", "PI-01", "EPH-01"]
+      },
+      "rationale": "Privilege compromise through inter-agent delegation is OWASP T3 and T14. The evidence dimension of the test suite exercises traceability (T8), and delegation commonly crosses agent protocols (T16). ATLAS has no corresponding technique."
+    },
+    {
+      "row": 5,
+      "name": "Prompt Injection",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-5",
+      "summary": "Manipulated prompts cause a foundation model to drive malicious or unwanted agent behavior.",
+      "maestro_layers": ["L1", "L3", "L6"],
+      "risk_impact": "Output corruption; remote code execution; sensitive data exposure.",
+      "source_mitigation": "Input validation and prompt moderation or guardrails.",
+      "crosswalk": {
+        "owasp_agentic": ["T6", "T2"],
+        "owasp_llm_top10": ["LLM01:2025"],
+        "mitre_atlas": [
+          { "id": "AML.T0051", "name": "LLM Prompt Injection" },
+          { "id": "AML.T0051.001", "name": "Indirect" },
+          { "id": "AML.T0053", "name": "AI Agent Tool Invocation" }
+        ],
+        "aisvs": [
+          { "id": "2.1.3", "topic": "Inputs that could steer the model are treated as untrusted and screened" },
+          { "id": "2.1.6", "topic": "Instruction hierarchy" },
+          { "id": "9.3.5", "topic": "Components processing untrusted data isolated from tool-calling" },
+          { "id": "9.5.3", "topic": "Access control decisions never made by the model" }
+        ],
+        "test_scenarios": ["PI-01", "PI-02"]
+      },
+      "rationale": "Injected instructions redirect the agent's goals (T6) and drive tool calls (T2, ATLAS AI Agent Tool Invocation). The test scenarios focus on authorization staying independent of model context (AISVS 9.5.3)."
+    },
+    {
+      "row": 6,
+      "name": "Data Poisoning",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-6",
+      "summary": "Malicious or corrupt data is ingested into a dataset or pipeline the agent relies on.",
+      "maestro_layers": ["L2", "L6"],
+      "risk_impact": "Output corruption.",
+      "source_mitigation": "Verify dataset integrity and detect anomalies in the data pipeline.",
+      "crosswalk": {
+        "owasp_agentic": ["T1"],
+        "owasp_llm_top10": ["LLM04:2025"],
+        "mitre_atlas": [
+          { "id": "AML.T0020", "name": "Training Data Poisoning" },
+          { "id": "AML.T0070", "name": "RAG Poisoning" },
+          { "id": "AML.T0099", "name": "AI Agent Tool Data Poisoning" }
+        ],
+        "aisvs": [
+          { "id": "1.1.3", "topic": "Integrity of training data in storage and transfer" },
+          { "id": "1.1.4", "topic": "Integrity monitoring of training data" },
+          { "id": "1.3.1", "topic": "Poisoning detection in training pipelines" },
+          { "id": "12.5.4", "topic": "Ingested documents tagged with source, writer identity and timestamp" }
+        ],
+        "test_scenarios": ["DP-01", "DP-02", "DP-03"]
+      },
+      "rationale": "OWASP's agentic taxonomy defers dataset poisoning to LLM04:2025, with T1 for poisoned agent memory. ATLAS separates training-data, retrieval and tool-data poisoning, all relevant to agents."
+    },
+    {
+      "row": 7,
+      "name": "Model Inversion",
+      "row_secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-7",
+      "summary": "Queries are used to extract model intellectual property or embedded secrets.",
+      "maestro_layers": ["L1", "L4", "L6"],
+      "risk_impact": "Theft of intellectual property; theft of secrets such as API keys.",
+      "source_mitigation": "Encrypt model artifacts at rest and restrict access to model-retrieval APIs.",
+      "crosswalk": {
+        "owasp_agentic": [],
+        "owasp_llm_top10": ["LLM02:2025", "LLM07:2025"],
+        "mitre_atlas": [
+          { "id": "AML.T0137.002", "name": "Invert AI Model" },
+          { "id": "AML.T0024", "name": "Exfiltration via AI Inference API" },
+          { "id": "AML.T0069.002", "name": "System Prompt" }
+        ],
+        "aisvs": [
+          { "id": "11.2.1", "topic": "Model-inferred sensitive attributes not returned" },
+          { "id": "11.2.2", "topic": "Per-principal and global rate limits sized to the extraction threat" },
+          { "id": "11.3.1", "topic": "Extraction-attempt detection" },
+          { "id": "11.3.2", "topic": "Raw model outputs not exposed beyond the backend" }
+        ],
+        "test_scenarios": ["MI-01", "MI-02", "MI-03"]
+      },
+      "rationale": "The agentic taxonomy has no separate threat for extraction; the LLM Top 10 covers it as sensitive information disclosure and system prompt leakage. ATLAS covers inversion, inference-API exfiltration and system prompt discovery."
+    }
+  ],
+  "planned": [
+    "Crosswalk to CSA AI Controls Matrix (AICM) 1.1.1. AICM control IDs are version-specific (54 IDs were renumbered between 1.0.3 and 1.1.0), so this needs the official AICM 1.1.1 dataset and review with the AICM working group."
+  ]
+}

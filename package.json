@@ -1,0 +1,16 @@
+{
+  "name": "agentic-iam-threat-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The MAESTRO threat assessment for multi-agent systems (Table 5, CSA Agentic AI IAM paper) as structured data, crosswalked to OWASP, MITRE ATLAS, OWASP AISVS and executable test scenarios.",
+  "type": "module",
+  "license": "CC-BY-4.0",
+  "author": "Staford Titus Selvaraj (https://github.com/stafordtituss)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --check && node scripts/selftest.mjs"
+  },
+  "devDependencies": {
+    "agent-delegation-suite": "0.1.0"
+  }
+}

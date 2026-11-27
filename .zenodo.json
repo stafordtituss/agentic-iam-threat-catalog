@@ -1,0 +1,12 @@
+{
+  "title": "agentic-iam-threat-catalog: the MAESTRO threat assessment for multi-agent systems as structured data",
+  "upload_type": "dataset",
+  "description": "The seven threats of Table 5 (MAESTRO Security Threat Assessment for Multi-Agent Systems) of the Cloud Security Alliance publication 'Agentic AI Identity and Access Management: A New Approach' (2025), as structured data with crosswalks to OWASP agentic threats (T1-T17), the OWASP Top 10 for LLM Applications, MITRE ATLAS, OWASP AISVS and executable test scenarios. Independent derivative; not published or endorsed by CSA.",
+  "creators": [{ "name": "Selvaraj, Staford Titus", "orcid": "0009-0004-8227-7595" }],
+  "license": "CC-BY-4.0",
+  "keywords": ["AI agents", "agent security", "identity and access management", "threat modeling", "MAESTRO", "MITRE ATLAS", "OWASP"],
+  "related_identifiers": [
+    { "identifier": "https://cloudsecurityalliance.org/artifacts/agentic-ai-identity-and-access-management-a-new-approach", "relation": "isDerivedFrom", "resource_type": "publication-report" },
+    { "identifier": "10.5281/zenodo.24598885", "relation": "references", "resource_type": "software" }
+  ]
+}
